@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Code Evolution</h2>
+    <p>Describe the changes or features you want to add to this application. The system will rebuild itself based on your instructions.</p>
+    
+    <form id="evolutionForm">
+        <label>Evolution Instructions:</label>
+        <textarea name="instructions" rows="10" placeholder="e.g., Add a new page for weather tracking..."></textarea>
+        <button type="submit" id="submitBtn">🚀 Run Evolution</button>
+    </form>
+    <div id="statusMsg" style="margin-top:20px; font-weight:bold;"></div>
+</div>
+
+<div class="card">
+    <h3>Current Evolution System Prompt</h3>
+    <pre style="background:#f4f4f4; padding:10px; overflow-x:auto;">{{ current_prompt }}</pre>
+</div>
+
+<script>
+document.getElementById('evolutionForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('statusMsg');
+    btn.disabled = true;
+    btn.innerText = "Processing...";
+    msg.innerText = "Sending instructions to AI engine...";
+
+    const formData = new FormData(e.target);
+    const resp = await fetch('/run_enhancement', {
+        method: 'POST',
+        body: formData
+    });
+    const result = await resp.json();
+    
+    if(result.status === 'success') {
+        msg.style.color = 'green';
+        msg.innerText = result.message;
+    } else {
+        msg.style.color = 'red';
+        msg.innerText = "Error: " + result.message;
+        btn.disabled = false;
+        btn.innerText = "Run Evolution";
+    }
+};
+</script>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CM AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/code">🧬 Evolution</a>
+        <a href="/manage_prompts">📝 Prompts</a>
+        <a href="/boxing_drills">🥊 Boxing</a>
+        <a href="/view_outputs">📂 Outputs</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

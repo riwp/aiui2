@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Boxing Drills Tracker</h2>
+    <form method="POST">
+        <input type="hidden" name="action" value="add">
+        <input type="text" name="category" placeholder="Category (e.g. Footwork)" required>
+        <input type="text" name="title" placeholder="Drill Title" required>
+        <input type="text" name="url" placeholder="Video URL">
+        <textarea name="comments" placeholder="Comments/Instructions"></textarea>
+        <button type="submit">Add Drill</button>
+    </form>
+</div>
+
+<div class="card">
+    <input type="text" id="drillSearch" placeholder="Filter drills..." onkeyup="filterDrills()">
+    <table id="drillTable">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Link</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drill in drills %}
+            <tr>
+                <td>{{ drill.category }}</td>
+                <td>{{ drill.title }}</td>
+                <td>{% if drill.url %}<a href="{{ drill.url }}" target="_blank">View</a>{% endif %}</td>
+                <td>
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                        <button type="submit" style="min-height:30px; padding:5px; background:red;">X</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function filterDrills() {
+    let input = document.getElementById("drillSearch");
+    let filter = input.value.toUpperCase();
+    let table = document.getElementById("drillTable");
+    let tr = table.getElementsByTagName("tr");
+    for (let i = 1; i < tr.length; i++) {
+        tr[i].style.display = tr[i].innerText.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+    }
+}
+</script>
+{% endblock %}

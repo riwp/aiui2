@@ -1,0 +1,12 @@
+# CM AI Assistant — Master Code Generation Protocol
+- Project Root: ~/aiui2
+- Port: 5020
+- Host: 0.0.0.0
+- Debug Mode: True
+- Reloader: False (use_reloader=False)
+- AI Engine: gemini-1.5-flash
+- Delimiter: <<<FILE_START>>>
+- Pathing Strategy: Absolute (Path.home() / "aiui2")
+- Script Directory: 02_scripts/ (Appended to sys.path via script injection)
+- Safety: BLOCK_NONE (for AI generation)
+- Self-Update: Enabled via /run_enhancement

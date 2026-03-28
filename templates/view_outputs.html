@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Saved AI Outputs</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>File Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for out in outputs %}
+            <tr>
+                <td><span class="badge">{{ out.category }}</span></td>
+                <td>{{ out.name }}</td>
+                <td><a href="/download_output/{{ out.path }}" target="_blank">View/Download</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

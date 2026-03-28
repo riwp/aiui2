@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h2>Manage Prompts</h2>
+    <form method="POST">
+        <input type="text" name="filename" placeholder="prompt_name.md" required>
+        <textarea name="content" rows="5" placeholder="System prompt content..." required></textarea>
+        <button type="submit">Save Prompt</button>
+    </form>
+</div>
+
+<h3>Existing Prompts</h3>
+{% for p in prompts %}
+<div class="card">
+    <h4>{{ p.name }}</h4>
+    <pre style="background:#eee; padding:10px; max-height:150px; overflow:auto;">{{ p.content }}</pre>
+    <a href="/delete_prompt/{{ p.name }}" style="color:red;" onclick="return confirm('Delete?')">Delete</a>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,7 @@
+01_venv/
+01_secrets/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+latest_update.txt
